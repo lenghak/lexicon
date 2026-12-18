@@ -1,31 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <title>Tilted Book + Bookmark</title>
   <defs>
-    <linearGradient id="tileGradient" gradientUnits="userSpaceOnUse" x1="512" y1="0" x2="0" y2="512">
+    <linearGradient id="tbg" gradientUnits="userSpaceOnUse" x1="512" y1="0" x2="0" y2="512">
       <stop offset="0" stop-color="#9E4BFF"/>
-      <stop offset="0.1" stop-color="#8B42FB"/>
-      <stop offset="0.175" stop-color="#7331E4"/>
-      <stop offset="0.275" stop-color="#682CD4"/>
-      <stop offset="0.375" stop-color="#632CCB"/>
-      <stop offset="0.475" stop-color="#612DC7"/>
-      <stop offset="0.525" stop-color="#5F2EC3"/>
-      <stop offset="0.575" stop-color="#5628B6"/>
-      <stop offset="0.625" stop-color="#4D24A8"/>
-      <stop offset="0.675" stop-color="#44219C"/>
-      <stop offset="0.725" stop-color="#3C1E8E"/>
-      <stop offset="0.775" stop-color="#361E86"/>
-      <stop offset="0.825" stop-color="#2E1878"/>
-      <stop offset="0.9" stop-color="#2A1773"/>
+      <stop offset="0.42" stop-color="#632CCB"/>
       <stop offset="1" stop-color="#271671"/>
     </linearGradient>
-    <linearGradient id="innerGradient" gradientUnits="userSpaceOnUse" x1="140" y1="400" x2="380" y2="120">
-      <stop offset="0" stop-color="#DCC5FF"/>
-      <stop offset="0.5" stop-color="#E2CBFF"/>
-      <stop offset="1" stop-color="#E8D0FF"/>
+    <linearGradient id="trim" gradientUnits="userSpaceOnUse" x1="420" y1="50" x2="120" y2="460">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="0.42" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#9E4BFF" stop-opacity="0.35"/>
     </linearGradient>
+    <linearGradient id="glyph" gradientUnits="userSpaceOnUse" x1="350" y1="120" x2="160" y2="410">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#F0E0FF"/>
+      <stop offset="1" stop-color="#D4B3FF"/>
+    </linearGradient>
+
   </defs>
-  <rect width="512" height="512" rx="128" fill="url(#tileGradient)"/>
-  <g transform="rotate(15 256 256)">
-    <path d="M172 138H340A34 34 0 0 1 374 172V340A34 34 0 0 1 340 374H172A34 34 0 0 1 138 340V172A34 34 0 0 1 172 138Z M 305.375,191.8125 L 221.4375,191.8125 A 19.75,19.75 0.0 0,0 201.6875,211.5625 L 201.6875,315.25 A 4.9375,4.9375 0.0 0,0 206.625,320.1875 L 295.5,320.1875 A 4.9375,4.9375 0.0 0,0 295.5,310.3125 L 211.5625,310.3125 A 9.875,9.875 0.0 0,1 221.4375,300.4375 L 305.375,300.4375 A 4.9375,4.9375 0.0 0,0 310.3125,295.5 L 310.3125,196.75 A 4.9375,4.9375 0.0 0,0 305.375,191.8125 M 290.5625,251.0625 L 274.756328125,239.2125 A 2.46875,2.46875 0.0 0,0 271.793828125,239.2125 L 256.0,251.0625 L 256.0,201.6875 L 290.5625,201.6875 L 290.5625,251.0625" fill="url(#innerGradient)" fill-rule="evenodd"/>
+  <rect width="512" height="512" rx="112" fill="url(#tbg)"/>
+  <rect x="4" y="4" width="504" height="504" rx="108" fill="none" stroke="url(#trim)" stroke-width="7"/>
+    <g transform="translate(256 256) rotate(15) scale(1.88) translate(-256 -258)">
+    <path d="M225 186H287Q299 186 299 198V330L256 300L213 330V198Q213 186 225 186Z" fill="url(#glyph)"/>
   </g>
 </svg>
