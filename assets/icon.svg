@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Lexicon</title>
+  <defs>
+    <linearGradient id="tbg" gradientUnits="userSpaceOnUse" x1="512" y1="0" x2="0" y2="512">
+      <stop offset="0" stop-color="#9E4BFF"/>
+      <stop offset="0.42" stop-color="#632CCB"/>
+      <stop offset="1" stop-color="#271671"/>
+    </linearGradient>
+    <linearGradient id="trim" gradientUnits="userSpaceOnUse" x1="420" y1="50" x2="120" y2="460">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="0.42" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#9E4BFF" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="tp1" gradientUnits="userSpaceOnUse" x1="170" y1="120" x2="256" y2="256">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8D0FF"/>
+    </linearGradient>
+    <linearGradient id="tp2" gradientUnits="userSpaceOnUse" x1="360" y1="120" x2="256" y2="256">
+      <stop offset="0" stop-color="#EDDCFF"/><stop offset="1" stop-color="#C09AFF"/>
+    </linearGradient>
+    <linearGradient id="tp3" gradientUnits="userSpaceOnUse" x1="330" y1="320" x2="256" y2="430">
+      <stop offset="0" stop-color="#D0ADFF"/><stop offset="1" stop-color="#9B61FF"/>
+    </linearGradient>
+    <linearGradient id="tp4" gradientUnits="userSpaceOnUse" x1="176" y1="340" x2="256" y2="240">
+      <stop offset="0" stop-color="#F4E7FF"/><stop offset="1" stop-color="#B486FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#tbg)"/>
+  <rect x="4" y="4" width="504" height="504" rx="108" fill="none" stroke="url(#trim)" stroke-width="7"/>
+  <g transform="translate(46.08 46.08) scale(0.82)">
+    <path d="M256 256L54 256C164 234 234 164 256 54Z" fill="url(#tp1)"/>
+    <path d="M256 256L256 54C278 164 348 234 458 256Z" fill="url(#tp2)"/>
+    <path d="M256 256L458 256C348 278 278 348 256 458Z" fill="url(#tp3)"/>
+    <path d="M256 256L256 458C234 348 164 278 54 256Z" fill="url(#tp4)"/>
+    <path d="M256 54V256H458" fill="none" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>
