@@ -1,10 +1,4 @@
 
-.nx/installation
-.nx/cache
-.nx/workspace-data
-.nx/self-healing
-.nx/migrate-runs
-
 # Local environment
 .env
 .env.*
@@ -29,9 +23,6 @@ node_modules/
 dist/
 coverage/
 
-# Nx
-.nx/cache/
-
 # Java and Gradle
 .gradle/
 **/build/
@@ -53,3 +44,7 @@ Thumbs.db
 *.pem
 *.p12
 *.pfx
+
+# moon
+.moon/cache/
+.moon/docker/

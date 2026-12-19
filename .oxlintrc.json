@@ -8,7 +8,6 @@
     "**/dist/**",
     "**/build/**",
     "**/coverage/**",
-    "**/.nx/**",
     "**/generated/**"
   ],
   "env": { "builtin": true }

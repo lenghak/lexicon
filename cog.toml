@@ -1,0 +1,15 @@
+#:schema https://docs.cocogitto.io/cog-schema.json
+
+branch_whitelist = ["main"]
+ignore_merge_commits = true
+
+[changelog]
+path = "CHANGELOG.md"
+template = "remote"
+remote = "github.com"
+owner = "lenghak"
+repository = "lexicon"
+authors = [{ signature = "hok.lenghak@rhbgroup.com.kh", username = "lenghak" }]
+
+[monorepo.packages.go]
+path = "exercism/go"

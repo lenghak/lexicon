@@ -4,33 +4,35 @@
 
 # Lexicon
 
-Polyglot monorepo orchestrated with [Pants 2](https://www.pantsbuild.org/) (Go/Python/Shell) and [Bun](https://bun.sh/) (JS/TS dependencies and tooling).
+Polyglot monorepo orchestrated with [moon](https://moonrepo.dev/) (Rust/Go tasks) and [Bun](https://bun.sh/) (JS/TS dependencies and tooling).
 
 ## Stack
 
-| Concern                 | Tool                   | Where                                  |
-| ----------------------- | ---------------------- | -------------------------------------- |
-| Build, lint, check, test | Pants 2.34.0           | `pants.toml`, `**/BUILD`               |
-| Go module               | Go 1.27+               | `exercism/go/go.mod`                   |
-| JS/TS packages & scripts | Bun 1.4.5              | `package.json`, `bun.lock`             |
-| JS/TS lint              | oxlint                 | `.oxlintrc.json`                       |
-| JSON/YAML/TOML format   | oxfmt                  | `.oxfmtrc.json`                        |
-| Commit message lint     | commitlint             | `commitlint.config.mjs`, `lefthook.yml` |
-| Changelog & releases    | Cocogitto (`cog`) 7.0.0 | `cog.toml`                             |
-| Git hooks               | Lefthook               | `lefthook.yml`                         |
+| Concern                  | Tool                    | Where                                   |
+| ------------------------ | ----------------------- | --------------------------------------- |
+| Build, lint, check, test | moon 2.6.10             | `.moon/`, `moon.yml`                    |
+| Rust exercises           | Cargo                   | `exercism/rust/*/Cargo.toml`            |
+| Go module                | Go 1.27+                | `exercism/go/go.mod`                    |
+| JS/TS packages & scripts | Bun 1.4.5               | `package.json`, `bun.lock`              |
+| JS/TS lint               | oxlint                  | `.oxlintrc.json`                        |
+| JSON/YAML/TOML format    | oxfmt                   | `.oxfmtrc.json`                         |
+| Commit message lint      | commitlint              | `commitlint.config.mjs`, `lefthook.yml` |
+| Changelog & releases     | Cocogitto (`cog`) 7.0.0 | `cog.toml`                              |
+| Git hooks                | Lefthook                | `lefthook.yml`                          |
 
-> **JS/TS and Pants:** Pants's JS backend supports npm, pnpm, and yarn, not Bun. JS/TS and JS-side tooling are intentionally managed by Bun and are not part of the Pants target graph.
+> **JS/TS and moon:** moon orchestrates the root `lint` and `format` tasks, while JS/TS dependencies and scripts remain managed by Bun.
 
 ## Prerequisites
 
-- **Pants launcher** (pins `2.34.0` from `pants.toml`):
+- **moon** 2.6.10 (standalone binary):
 
   ```sh
-  curl --proto '=https' --tlsv1.2 -fsSL https://static.pantsbuild.org/setup/get-pants.sh | bash
+  curl -fsSL https://moonrepo.dev/install/moon.sh | bash
   export PATH="$HOME/.local/bin:$PATH"
   ```
 
-- **Go** 1.27 or newer (on `PATH`, or discoverable by Pants)
+- **Rust** 1.100 or newer (with `rustfmt` and `clippy`) for Rust exercises
+- **Go** 1.27 or newer
 - **Bun** 1.4.5
 - **Cocogitto** 7.0.0 (provides the `cog` binary):
 
@@ -43,20 +45,24 @@ Polyglot monorepo orchestrated with [Pants 2](https://www.pantsbuild.org/) (Go/P
 ```sh
 bun install                  # installs JS deps and Lefthook git hooks (prepare)
 bunx lefthook validate
-pants tailor --check ::
+moon check --all
 ```
 
 ## Repository layout
 
 ```text
 .
-├── exercism/go/             # Go module + exercises (go_mod / go_package targets)
-│   ├── BUILD                # go_mod target
-│   ├── darts/BUILD          # go_package target
-│   ├── difference_of_squares/
-│   └── hamming/
+├── exercism/
+│   ├── go/                  # Go module + exercises
+│   │   ├── go.mod
+│   │   ├── darts/
+│   │   ├── difference_of_squares/
+│   │   └── hamming/
+│   └── rust/
+│       └── difference_of_squares/  # Cargo exercise crate
 ├── packages/                # future JS/TS workspace packages (workspaces: packages/*)
-├── pants.toml               # Pants version and backend/tool options
+├── .moon/                   # moon workspace, toolchains, and shared tasks
+├── moon.yml                 # root project tasks (oxlint/oxfmt)
 ├── cog.toml                 # Cocogitto changelog/release config
 ├── commitlint.config.mjs    # Conventional Commits rules
 └── lefthook.yml             # commit-msg, pre-commit, pre-push hooks
@@ -64,16 +70,18 @@ pants tailor --check ::
 
 ## Commands
 
-### Pants (Go/Python/Shell)
+### moon (Rust/Go)
 
 ```sh
-pants list ::                  # show all targets
-pants lint check test ::       # lint + format validation + compile + tests
-pants fmt ::                   # auto-format sources (gofmt, black, ruff, shfmt)
-pants tailor --check ::        # verify BUILD files are up to date
+moon projects                  # show discovered projects
+moon tasks                     # show available tasks
+moon check --all               # build and test all projects
+moon run :lint                 # lint all projects
+moon run :format               # validate formatting in all projects
+moon run exercism/rust/difference_of_squares:test
 ```
 
-Note: in Pants 2.34, `pants lint` also validates formatter output; `pants fmt` rewrites files.
+Use `moon check --closest` from an exercise directory to run only that project's checks.
 
 ### JS/TS and config files (Bun)
 
@@ -92,7 +100,7 @@ bunx lefthook run pre-commit
 
 - **commit-msg:** commitlint
 - **pre-commit:** whitespace check, oxfmt on staged config files, oxlint on staged JS/TS files
-- **pre-push:** `pants lint check test ::`
+- **pre-push:** `moon check --all`
 
 ## Commit conventions
 
@@ -123,5 +131,6 @@ cog changelog               # preview the changelog
 
 ## Notes
 
-- Pants backends enabled: Go, Python (black, ruff check/format), Shell (shellcheck, shfmt), BUILD file formatting. Python and Shell targets will be picked up automatically when sources are added.
-- Deno and Nx were removed; `go.work` was removed because it was empty and broke Go module resolution. Cargo/Rust and Java/Gradle are not configured yet.
+- moon discovers Rust exercises via `exercism/rust/*/Cargo.toml` and the Go module via `exercism/go/go.mod`; shared tasks live in `.moon/tasks/`.
+- Rust builds and tests stay with Cargo, Go with the Go toolchain, and JS/TS dependencies with Bun. moon orchestrates and caches the tasks across projects.
+- Deno and Nx were removed; `go.work` was removed because it was empty and broke Go module resolution.

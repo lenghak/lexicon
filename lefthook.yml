@@ -2,7 +2,7 @@
 #
 #   Refer for explanation to following link:
 #   https://lefthook.dev/configuration/
-#
+
 commit-msg:
   jobs:
     - name: commitlint
@@ -13,3 +13,14 @@ pre-commit:
   jobs:
     - name: whitespace-errors
       run: git diff --cached --check
+    - name: oxfmt
+      glob: '*.{json,jsonc,json5,yaml,yml,toml}'
+      run: bunx oxfmt --disable-nested-config --check {staged_files}
+    - name: oxlint
+      glob: '*.{js,jsx,ts,tsx}'
+      run: bunx oxlint {staged_files}
+
+pre-push:
+  jobs:
+    - name: moon
+      run: 'moon check --all'

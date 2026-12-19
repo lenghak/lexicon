@@ -1,0 +1,18 @@
+# Root-level project tasks for repository-wide JS/config tooling.
+tasks:
+  lint:
+    command: 'bun run lint'
+    inputs:
+      - 'package.json'
+      - 'bun.lock'
+      - '.oxlintrc.json'
+      - '**/*.{js,jsx,ts,tsx,mjs,cjs}'
+
+  format:
+    command: 'bun run format:config:check'
+    inputs:
+      - 'package.json'
+      - 'bun.lock'
+      - '.oxfmtrc.json'
+      - '**/*.{json,jsonc,json5,yaml,yml,toml}'
+      - '.moon/**/*.{yaml,yml,toml}'

@@ -20,8 +20,6 @@ Never commit:
 - Private certificates
 - Private keys
 
-The repository uses Gitleaks to detect common secret patterns.
-
 ## Dependency Updates
 
 Security updates should be prioritized.

@@ -1,0 +1,13 @@
+# Tasks inherited by every Go module project.
+inheritedBy:
+  toolchains: 'go'
+
+tasks:
+  test:
+    command: 'go test ./...'
+
+  lint:
+    command: 'go vet ./...'
+
+  format:
+    script: 'test -z "$(gofmt -l .)"'

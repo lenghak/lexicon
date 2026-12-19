@@ -1,0 +1,13 @@
+# Tasks inherited by every Rust (Cargo) project.
+inheritedBy:
+  toolchains: 'rust'
+
+tasks:
+  test:
+    command: 'cargo test'
+
+  lint:
+    command: 'cargo clippy --all-targets -- -D warnings'
+
+  format:
+    command: 'cargo fmt --check'

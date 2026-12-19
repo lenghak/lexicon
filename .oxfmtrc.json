@@ -2,15 +2,14 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "ignorePatterns": [
     "**/node_modules/**",
+    "**/.moon/cache/**",
     "**/dist/**",
     "**/build/**",
     "**/coverage/**",
-    "**/.nx/cache/**",
-    "**/.nx/workspace-data/**",
     "**/.gradle/**",
     "**/generated/**",
     "**/generated-sources/**",
-    "**/pnpm-lock.yaml"
+    "**/bun.lock"
   ],
   "printWidth": 100,
   "semi": true,

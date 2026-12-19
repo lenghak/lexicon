@@ -1,0 +1,7 @@
+# Toolchains enabled for the workspace.
+# https://moonrepo.dev/docs/config/toolchain
+rust: {}
+go: {}
+javascript:
+  packageManager: 'bun'
+bun: {}

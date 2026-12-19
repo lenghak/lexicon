@@ -1,8 +1,0 @@
-title = "Security Rules"
-
-[allowlist]
-description = "Allow lock files"
-paths = [
-  '''package-lock\.json''',
-  '''bun\.lock'''
-]

@@ -1,0 +1,14 @@
+# Configures all projects within the workspace to create a project graph.
+# https://moonrepo.dev/docs/config/workspace
+projects:
+  globFormat: 'source-path'
+  sources:
+    root: '.'
+  globs:
+    - 'exercism/rust/*/Cargo.toml'
+    - 'exercism/go/go.mod'
+
+# Configures the version control system (VCS).
+vcs:
+  defaultBranch: 'main'
+  provider: 'github'
