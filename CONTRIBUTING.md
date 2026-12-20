@@ -14,6 +14,8 @@ Validate hooks:
 
     bunx lefthook validate
 
+Install the recommended VS Code extensions when prompted (`.vscode/extensions.json`). Shared editor and formatter settings live in `.editorconfig`, `.vscode/settings.json`, `.moon/toolchains.yml`, and `rustfmt.toml`.
+
 ## Checks
 
 Polyglot build, lint, and test tasks run through moon:
@@ -21,6 +23,8 @@ Polyglot build, lint, and test tasks run through moon:
     moon check --all
     moon run :lint
     moon run :format
+
+`moon run :lint` runs clippy (Rust), `go vet` (Go), and oxlint (JS/TS). `moon run :format` checks rustfmt, gofmt, and oxfmt.
 
 JavaScript and config file tooling runs through bun:
 

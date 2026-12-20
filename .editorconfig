@@ -8,12 +8,18 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 2
 tab_width = 4
+max_line_length = 100
+
+[*.rs]
+indent_size = 4
 
 [*.{java,kt}]
 indent_size = 4
 
 [*.go]
 indent_style = tab
+indent_size = tab
 
 [Makefile]
 indent_style = tab
+indent_size = tab

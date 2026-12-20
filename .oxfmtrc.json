@@ -3,6 +3,8 @@
   "ignorePatterns": [
     "**/node_modules/**",
     "**/.moon/cache/**",
+    "**/target/**",
+    "**/vendor/**",
     "**/dist/**",
     "**/build/**",
     "**/coverage/**",

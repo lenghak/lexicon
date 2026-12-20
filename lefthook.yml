@@ -17,7 +17,7 @@ pre-commit:
       glob: '*.{json,jsonc,json5,yaml,yml,toml}'
       run: bunx oxfmt --disable-nested-config --check {staged_files}
     - name: oxlint
-      glob: '*.{js,jsx,ts,tsx}'
+      glob: '*.{js,jsx,ts,tsx,mjs,cjs}'
       run: bunx oxlint {staged_files}
 
 pre-push:

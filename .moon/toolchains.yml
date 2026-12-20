@@ -1,6 +1,13 @@
 # Toolchains enabled for the workspace.
 # https://moonrepo.dev/docs/config/toolchain
-rust: {}
+rust:
+  version: 'stable'
+  components:
+    - clippy
+    - rust-analyzer
+    - rust-src
+    - rustfmt
+  syncToolchainConfig: false
 go: {}
 javascript:
   packageManager: 'bun'

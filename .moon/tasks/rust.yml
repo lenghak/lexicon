@@ -1,6 +1,6 @@
 # Tasks inherited by every Rust (Cargo) project.
 inheritedBy:
-  toolchains: 'rust'
+  file: 'Cargo.toml'
 
 tasks:
   test:

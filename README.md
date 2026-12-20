@@ -12,10 +12,13 @@ Polyglot monorepo orchestrated with [moon](https://moonrepo.dev/) (Rust/Go tasks
 | ------------------------ | ----------------------- | --------------------------------------- |
 | Build, lint, check, test | moon 2.6.10             | `.moon/`, `moon.yml`                    |
 | Rust exercises           | Cargo                   | `exercism/rust/*/Cargo.toml`            |
+| Rust format              | rustfmt                 | `rustfmt.toml`, `.editorconfig`         |
+| Rust lint                | clippy                  | `.moon/tasks/rust.yml`                  |
 | Go module                | Go 1.27+                | `exercism/go/go.mod`                    |
 | JS/TS packages & scripts | Bun 1.4.5               | `package.json`, `bun.lock`              |
 | JS/TS lint               | oxlint                  | `.oxlintrc.json`                        |
 | JSON/YAML/TOML format    | oxfmt                   | `.oxfmtrc.json`                         |
+| Editor & config style    | VS Code + EditorConfig  | `.vscode/`, `.editorconfig`             |
 | Commit message lint      | commitlint              | `commitlint.config.mjs`, `lefthook.yml` |
 | Changelog & releases     | Cocogitto (`cog`) 7.0.0 | `cog.toml`                              |
 | Git hooks                | Lefthook                | `lefthook.yml`                          |
@@ -31,7 +34,7 @@ Polyglot monorepo orchestrated with [moon](https://moonrepo.dev/) (Rust/Go tasks
   export PATH="$HOME/.local/bin:$PATH"
   ```
 
-- **Rust** 1.100 or newer (with `rustfmt` and `clippy`) for Rust exercises
+- **Rust** 1.100 or newer with `rustfmt`, `clippy`, `rust-analyzer`, and `rust-src` for Rust exercises (`.moon/toolchains.yml` configures the stable channel and components)
 - **Go** 1.27 or newer
 - **Bun** 1.4.5
 - **Cocogitto** 7.0.0 (provides the `cog` binary):
@@ -48,6 +51,8 @@ bunx lefthook validate
 moon check --all
 ```
 
+Open the repository in VS Code and install the recommended extensions from `.vscode/extensions.json` for shared format-on-save, linting, and language diagnostics.
+
 ## Repository layout
 
 ```text
@@ -61,8 +66,11 @@ moon check --all
 │   └── rust/
 │       └── difference_of_squares/  # Cargo exercise crate
 ├── packages/                # future JS/TS workspace packages (workspaces: packages/*)
+├── .editorconfig            # shared indentation, newline, and line-length rules
+├── .vscode/                 # VS Code formatter/linter settings and extension recommendations
 ├── .moon/                   # moon workspace, toolchains, and shared tasks
 ├── moon.yml                 # root project tasks (oxlint/oxfmt)
+├── rustfmt.toml             # Rust formatting rules (edition 2024, 100-column width)
 ├── cog.toml                 # Cocogitto changelog/release config
 ├── commitlint.config.mjs    # Conventional Commits rules
 └── lefthook.yml             # commit-msg, pre-commit, pre-push hooks
@@ -134,3 +142,4 @@ cog changelog               # preview the changelog
 - moon discovers Rust exercises via `exercism/rust/*/Cargo.toml` and the Go module via `exercism/go/go.mod`; shared tasks live in `.moon/tasks/`.
 - Rust builds and tests stay with Cargo, Go with the Go toolchain, and JS/TS dependencies with Bun. moon orchestrates and caches the tasks across projects.
 - Deno and Nx were removed; `go.work` was removed because it was empty and broke Go module resolution.
+- Editor setup is consistent across `.editorconfig`, `.vscode/settings.json`, and each language formatter: Oxfmt/Oxlint for JS/TS and JSON/YAML/TOML, rust-analyzer + rustfmt + clippy for Rust, and gopls/gofmt for Go. `.vscode/extensions.json` recommends the matching extensions.
