@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = [
+  "anagram",
+  "armstrong_numbers",
+  "backyard",
+  "bottle_song",
+  "clock",
+  "difference-of-squares",
+  "gigasecond",
+  "guessing_game",
+  "hello_world",
+  "rectangles",
+  "reverse",
+  "space_age",
+]

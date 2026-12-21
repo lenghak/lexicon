@@ -50,6 +50,7 @@ Polyglot monorepo orchestrated with [moon](https://moonrepo.dev/) (Rust/Go tasks
 | JS/TS packages & scripts | Bun 1.4.5               | `package.json`, `bun.lock`              |
 | JS/TS lint               | oxlint                  | `.oxlintrc.json`                        |
 | JSON/YAML/TOML format    | oxfmt                   | `.oxfmtrc.json`                         |
+| Exercism download/submit | Exercism CLI 3.5.9      | `exercism/`                             |
 | Editor & config style    | VS Code + EditorConfig  | `.vscode/`, `.editorconfig`             |
 | Commit message lint      | commitlint              | `commitlint.config.mjs`, `lefthook.yml` |
 | Changelog & releases     | Cocogitto (`cog`) 7.0.0 | `cog.toml`                              |
@@ -69,6 +70,7 @@ Polyglot monorepo orchestrated with [moon](https://moonrepo.dev/) (Rust/Go tasks
 - **Rust** 1.100 or newer with `rustfmt`, `clippy`, `rust-analyzer`, and `rust-src` for Rust exercises (`.moon/toolchains.yml` configures the stable channel and components)
 - **Go** 1.27 or newer
 - **Bun** 1.4.5
+- **Exercism CLI** 3.5.9 (optional, for downloading and submitting exercises): <https://exercism.org/cli-walkthrough>
 - **Cocogitto** 7.0.0 (provides the `cog` binary):
 
   ```sh
@@ -90,13 +92,13 @@ Open the repository in VS Code and install the recommended extensions from `.vsc
 ```text
 .
 ├── exercism/
-│   ├── go/                  # Go module + exercises
-│   │   ├── go.mod
-│   │   ├── darts/
-│   │   ├── difference_of_squares/
-│   │   └── hamming/
-│   └── rust/
-│       └── difference_of_squares/  # Cargo exercise crate
+│   ├── go/                  # Go module + Exercism Go exercises
+│   └── rust/                # Cargo workspace + Exercism Rust exercises
+│       ├── Cargo.toml
+│       ├── Cargo.lock
+│       └── difference-of-squares/  # Exercism Rust exercise (Cargo crate)
+├── kotlin/
+│   └── hello-world/         # Kotlin lab exercise
 ├── packages/                # future JS/TS workspace packages (workspaces: packages/*)
 ├── .editorconfig            # shared indentation, newline, and line-length rules
 ├── .vscode/                 # VS Code formatter/linter settings and extension recommendations
@@ -118,7 +120,7 @@ moon tasks                     # show available tasks
 moon check --all               # build and test all projects
 moon run :lint                 # lint all projects
 moon run :format               # validate formatting in all projects
-moon run exercism/rust/difference_of_squares:test
+moon run exercism/rust/difference-of-squares:test
 ```
 
 Use `moon check --closest` from an exercise directory to run only that project's checks.
@@ -141,6 +143,34 @@ bunx lefthook run pre-commit
 - **commit-msg:** commitlint
 - **pre-commit:** whitespace check, oxfmt on staged config files, oxlint on staged JS/TS files
 - **pre-push:** `moon check --all`
+
+### Exercism CLI
+
+The Exercism workspace is the repository's `exercism/` directory, so exercises live at `exercism/<track>/<exercise-slug>`.
+
+Install the [Exercism CLI](https://exercism.org/cli-walkthrough), then configure it once with the API token from <https://exercism.org/settings/api_cli> (do not commit the token):
+
+```sh
+exercism configure --token=<your-token> --workspace="$PWD/exercism"
+```
+
+Download new exercises into the repo:
+
+```sh
+exercism download --track=rust --exercise=difference-of-squares
+```
+
+For exercises already in the repo, `exercism download --force` can overwrite local solution files; back up `src/lib.rs` first if you need to refresh `.exercism/` metadata.
+
+Validate and submit the current solution:
+
+```sh
+cd exercism/rust/difference-of-squares
+moon check --closest          # test, clippy, and rustfmt
+exercism submit               # submits files listed in .exercism/config.json
+```
+
+`.exercism/` holds local CLI state (including your solution UUID) and is ignored by Git; `exercism download` creates it. The exercise directory name must match the Exercism slug for `exercism submit` to work.
 
 ## Commit conventions
 
@@ -174,4 +204,5 @@ cog changelog               # preview the changelog
 - moon discovers Rust exercises via `exercism/rust/*/Cargo.toml` and the Go module via `exercism/go/go.mod`; shared tasks live in `.moon/tasks/`.
 - Rust builds and tests stay with Cargo, Go with the Go toolchain, and JS/TS dependencies with Bun. moon orchestrates and caches the tasks across projects.
 - Deno and Nx were removed; `go.work` was removed because it was empty and broke Go module resolution.
+- Legacy Go exercises live under `exercism/go`, legacy Rust workspace crates under `exercism/rust`, and the Kotlin lab under `kotlin/hello-world` (old Nx/Trunk boilerplate and `spring-boot` were intentionally not imported).
 - Editor setup is consistent across `.editorconfig`, `.vscode/settings.json`, and each language formatter: Oxfmt/Oxlint for JS/TS and JSON/YAML/TOML, rust-analyzer + rustfmt + clippy for Rust, and gopls/gofmt for Go. `.vscode/extensions.json` recommends the matching extensions.
