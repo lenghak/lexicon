@@ -93,12 +93,12 @@ Open the repository in VS Code and install the recommended extensions from `.vsc
 .
 ├── exercism/
 │   ├── go/                  # Go module + Exercism Go exercises
+│   ├── kotlin/
+│   │   └── hello-world/     # Exercism Kotlin exercise
 │   └── rust/                # Cargo workspace + Exercism Rust exercises
 │       ├── Cargo.toml
 │       ├── Cargo.lock
 │       └── difference-of-squares/  # Exercism Rust exercise (Cargo crate)
-├── kotlin/
-│   └── hello-world/         # Kotlin lab exercise
 ├── packages/                # future JS/TS workspace packages (workspaces: packages/*)
 ├── .editorconfig            # shared indentation, newline, and line-length rules
 ├── .vscode/                 # VS Code formatter/linter settings and extension recommendations
@@ -204,5 +204,5 @@ cog changelog               # preview the changelog
 - moon discovers Rust exercises via `exercism/rust/*/Cargo.toml` and the Go module via `exercism/go/go.mod`; shared tasks live in `.moon/tasks/`.
 - Rust builds and tests stay with Cargo, Go with the Go toolchain, and JS/TS dependencies with Bun. moon orchestrates and caches the tasks across projects.
 - Deno and Nx were removed; `go.work` was removed because it was empty and broke Go module resolution.
-- Legacy Go exercises live under `exercism/go`, legacy Rust workspace crates under `exercism/rust`, and the Kotlin lab under `kotlin/hello-world` (old Nx/Trunk boilerplate and `spring-boot` were intentionally not imported).
+- Legacy Go exercises live under `exercism/go`, legacy Rust workspace crates under `exercism/rust`, and the Kotlin exercise under `exercism/kotlin/hello-world` (old Nx/Trunk boilerplate and `spring-boot` were intentionally not imported).
 - Editor setup is consistent across `.editorconfig`, `.vscode/settings.json`, and each language formatter: Oxfmt/Oxlint for JS/TS and JSON/YAML/TOML, rust-analyzer + rustfmt + clippy for Rust, and gopls/gofmt for Go. `.vscode/extensions.json` recommends the matching extensions.

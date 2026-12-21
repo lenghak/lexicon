@@ -1,0 +1,25 @@
+{
+  "name": "@kotlin/hello-world",
+  "targets": {
+    "add": {
+      "executor": "nx:run-commands",
+      "options": { "command": "bun add {args.dependency}", "cwd": "exercism/kotlin/hello-world" }
+    },
+    "remove": {
+      "executor": "nx:run-commands",
+      "options": { "command": "bun remove {args.dependency}", "cwd": "exercism/kotlin/hello-world" }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": { "command": "ktlint --reporter=plain", "cwd": "exercism/kotlin/hello-world" }
+    },
+    "format": {
+      "executor": "nx:run-commands",
+      "options": { "command": "ktlint --format", "cwd": "exercism/kotlin/hello-world" }
+    },
+    "format-check": {
+      "executor": "nx:run-commands",
+      "options": { "command": "ktlint --format --dry-run", "cwd": "exercism/kotlin/hello-world" }
+    }
+  }
+}
