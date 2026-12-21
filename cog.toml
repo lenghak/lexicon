@@ -9,7 +9,7 @@ template = "remote"
 remote = "github.com"
 owner = "lenghak"
 repository = "lexicon"
-authors = [{ signature = "hok.lenghak@rhbgroup.com.kh", username = "lenghak" }]
+authors = [{ signature = "lenghakhok.dev@gmail.com", username = "lenghak" }]
 
 [monorepo.packages.go]
 path = "exercism/go"
