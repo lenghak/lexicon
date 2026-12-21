@@ -1,8 +1,40 @@
-<p align="center">
-  <img src="assets/icon.png" alt="Lexicon" width="128" />
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/surface.svg?title=Lexicon&amp;subtitle=Polyglot%20monorepo%20%C2%B7%20moon%20%C2%B7%20Bun&amp;mode=dark&amp;logo=https%3A%2F%2Fgithub.com%2Flenghak%2Flexicon%2Fraw%2Fmain%2Fassets%2Ficon.png" width="100%" />
+  <img alt="Lexicon — Polyglot monorepo · moon · Bun" src="https://shieldcn.dev/header/surface.svg?title=Lexicon&amp;subtitle=Polyglot%20monorepo%20%C2%B7%20moon%20%C2%B7%20Bun&amp;mode=light&amp;logo=https%3A%2F%2Fgithub.com%2Flenghak%2Flexicon%2Fraw%2Fmain%2Fassets%2Ficon.png" width="100%" />
+</picture>
+
+<!-- Badgely.dev — dynamic soft widgets -->
+[![Last commit](https://badgely.dev/github/last-commit/Lenghak/lexicon?style=soft&icon=clock&theme=auto)](https://github.com/Lenghak/lexicon/commits/main)
+[![Repository card](https://badgely.dev/github/repo/Lenghak/lexicon?style=soft&theme=auto)](https://github.com/Lenghak/lexicon)
+[![Star Lenghak/lexicon](https://badgely.dev/github/button/Lenghak/lexicon?theme=auto)](https://github.com/Lenghak/lexicon)
+
+<!-- shieldcn.dev — adaptive shadcn-style tool badges -->
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/moon-2.6.10.svg?variant=outline&logo=moonrepo&mode=dark" />
+    <img alt="moon 2.6.10" src="https://shieldcn.dev/badge/moon-2.6.10.svg?variant=outline&logo=moonrepo&mode=light" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Bun-1.4.5.svg?variant=outline&logo=bun&mode=dark" />
+    <img alt="Bun 1.4.5" src="https://shieldcn.dev/badge/Bun-1.4.5.svg?variant=outline&logo=bun&mode=light" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Rust-1.100.svg?variant=outline&logo=rust&mode=dark" />
+    <img alt="Rust 1.100" src="https://shieldcn.dev/badge/Rust-1.100.svg?variant=outline&logo=rust&mode=light" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Go-1.27.svg?variant=outline&logo=go&mode=dark" />
+    <img alt="Go 1.27" src="https://shieldcn.dev/badge/Go-1.27.svg?variant=outline&logo=go&mode=light" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/oxlint-oxfmt.svg?variant=outline&logo=oxc&mode=dark" />
+    <img alt="oxlint + oxfmt" src="https://shieldcn.dev/badge/oxlint-oxfmt.svg?variant=outline&logo=oxc&mode=light" />
+  </picture>
 </p>
 
-# Lexicon
+</div>
 
 Polyglot monorepo orchestrated with [moon](https://moonrepo.dev/) (Rust/Go tasks) and [Bun](https://bun.sh/) (JS/TS dependencies and tooling).
 
