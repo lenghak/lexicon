@@ -1,45 +1,45 @@
 pub fn nth(n: u32) -> u32 {
-    let mut count = 0;
-    let mut prime = 2;
+    let limit = sieve_limit(n);
+    let mut is_prime = vec![true; limit + 1];
 
-    for x in 3.. {
-        if count == n {
-            return prime;
+    is_prime[0] = false;
+    is_prime[1] = false;
+
+    let mut p = 2;
+    while p <= (limit / p) {
+        if is_prime[p] {
+            let mut multiple = p * p;
+            while multiple <= limit {
+                is_prime[multiple] = false;
+                multiple += p
+            }
         }
+        p += 1
+    }
 
-        let _is_prime = is_prime(x);
-
-        if _is_prime {
+    // Count
+    let mut count = 0;
+    for (x, v) in is_prime.iter().enumerate().skip(2) {
+        if *v {
             count += 1;
-            prime = x;
+
+            if count == n + 1 {
+                return x as u32;
+            }
         }
     }
 
-    prime
+    count
 }
 
-fn is_prime(x: u32) -> bool {
-    if x < 2 {
-        return false;
+fn sieve_limit(m: u32) -> usize {
+    let m = u64::from(m) + 1;
+
+    if m < 6 {
+        return 15;
     }
 
-    if x == 2 {
-        return true;
-    }
+    let fm = m as f64;
 
-    if x.is_multiple_of(2) {
-        return false;
-    }
-
-    for d in (3_u32..).step_by(2) {
-        if d.pow(2) > x {
-            break;
-        }
-
-        if x % d == 0 {
-            return false;
-        }
-    }
-
-    true
+    (fm * (fm.ln() + fm.ln().ln())).ceil() as usize
 }
