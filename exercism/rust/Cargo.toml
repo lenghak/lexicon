@@ -11,6 +11,8 @@ members = [
   "grains",
   "guessing_game",
   "hello_world",
+  "leap",
+  "nth_prime",
   "rectangles",
   "reverse",
   "space_age",
