@@ -13,6 +13,7 @@ members = [
   "hello-world",
   "leap",
   "nth-prime",
+  "prime-factors",
   "rectangles",
   "reverse",
   "space-age",
