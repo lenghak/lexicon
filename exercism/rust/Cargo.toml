@@ -19,4 +19,5 @@ members = [
   "rectangles",
   "reverse",
   "space-age",
+  "sum-of-multiples",
 ]
