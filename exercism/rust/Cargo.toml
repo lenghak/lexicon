@@ -11,6 +11,7 @@ members = [
   "grains",
   "guessing-game",
   "hello-world",
+  "high-scores",
   "leap",
   "nth-prime",
   "prime-factors",
